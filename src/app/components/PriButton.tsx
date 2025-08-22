@@ -1,9 +1,9 @@
-import React from 'react'
+import { ReactNode } from 'react'
 
-function PriButton({text}:{text:string}) {
+function PriButton({children}:{children:ReactNode}) {
   return (
-    <button className="px-6 py-3 text-white bg-amber-600 hover:bg-amber-700 rounded-lg text-lg font-medium shadow-lg">
-              {text}
+    <button className="btn text-white bg-amber-600 hover:bg-amber-700">
+              {children}
     </button>
   )
 }

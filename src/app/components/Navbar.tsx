@@ -2,12 +2,13 @@ import Image from "next/image";
 import React from "react";
 import ThemeController from "./ThemeController";
 import { RxHamburgerMenu } from "react-icons/rx";
+import Link from "next/link";
 
 export default function Navbar() {
   const navItems = (
     <>
       <li>
-        <a>Products</a>
+        <Link href={'/products'}>Products</Link>
       </li>
       <li>
         <a>Login</a>
@@ -19,7 +20,7 @@ export default function Navbar() {
   );
 
   return (
-    <div className="navbar bg-base-100 shadow-sm">
+    <div className="navbar bg-base-200 shadow-sm">
       <div className="navbar-start">
         <div className="dropdown">
           <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
@@ -32,7 +33,7 @@ export default function Navbar() {
             {navItems}
           </ul>
         </div>
-        <Image src="/icon.webp" height={50} width={160} alt="woodly icon" />
+       <Link href={'/'}><Image src="/icon.webp" height={50} width={160} alt="woodly icon" /></Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu text-xl menu-horizontal px-1">{navItems}</ul>

@@ -7,7 +7,7 @@ import Link from 'next/link'
 export default function ProductCard({product}:{product:Product}) {
 
   return (
-    <div className="card bg-white w-96 shadow-sm">
+    <div className="card w-96 shadow-sm">
   <figure>
     <Image
       src={product.image}
@@ -21,7 +21,7 @@ export default function ProductCard({product}:{product:Product}) {
     </div>
     <p>{product.description}</p>
     <div className="card-actions justify-end">
-      <Link href={`/${product.id}`}>View Details</Link>
+      <Link href={`/products/${product.id}`}><PriButton>View Details</PriButton></Link>
     </div>
   </div>
 </div>

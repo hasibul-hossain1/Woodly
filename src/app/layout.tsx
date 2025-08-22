@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Funnel_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
 
 const funnelSans = Funnel_Sans({
@@ -22,10 +23,11 @@ export default function RootLayout({
   return (
     <html lang="en" data-theme="light">
       <body
-        className={` ${funnelSans.variable} font-funnel antialiased`}
+        className={`${funnelSans.variable} font-funnel antialiased`}
       >
         <Navbar/>
         {children}
+        <Footer/>
       </body>
     </html>
   );

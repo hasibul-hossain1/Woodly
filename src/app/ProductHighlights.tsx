@@ -1,5 +1,4 @@
-import React from 'react'
-
+import React from 'react';
 import bookshelf from "@/assets/products/book shelf.webp";
 import chair from "@/assets/products/chair.webp";
 import diningTable from "@/assets/products/dining table.webp";
@@ -15,6 +14,7 @@ import teaTable from "@/assets/products/tea table.webp";
 import { StaticImageData } from 'next/image';
 import ProductCard from './components/ProductCard';
 
+
 export interface Product{
     id:number;
     name:string;
@@ -24,7 +24,7 @@ export interface Product{
     image:StaticImageData
 }
 
-const products:Product[]= [
+export const products:Product[]= [
   {
     id: 1,
     name: "Bookshelf",
@@ -137,14 +137,23 @@ const products:Product[]= [
 
 
 export default function ProductHighlights() {
+  
   return (
-    <section className='mt-40'>
-      <h3 className='text-center text-4xl mb-10'>Product Highlights</h3>
-      <div className='grid gap-4 justify-items-center grid-cols-3'>
-        {products.map((product)=>(
-            <ProductCard key={product.id} product={product}/>
+    <section className="mt-40 px-4">
+      <h3 className="text-center text-4xl mb-10 font-semibold">Product Highlights</h3>
+      <div
+        className="
+          grid gap-6 justify-items-center
+          grid-cols-1      
+          lg:grid-cols-2
+          xl:grid-cols-3
+        "
+      >
+        {products.slice(6).reverse().map((product) => (
+          <ProductCard key={product.id} product={product} />
         ))}
       </div>
     </section>
-  )
+  );
 }
+

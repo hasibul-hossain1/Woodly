@@ -73,7 +73,7 @@ export default function Hero() {
             <p className="max-w-xl mb-6">
                 {item.subtitle}
             </p>
-            <PriButton text={item.btnTxt}/>
+            <PriButton>{item.btnTxt}</PriButton>
           </div>
         </SwiperSlide>
         ))}

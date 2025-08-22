@@ -2,9 +2,6 @@
 @plugin "daisyui";
 @plugin "daisyui/theme"{
   name: "light";
-  color-scheme: "light";
-
-  --color-base-100:#fff6e5;
 }
 
 @theme inline {
