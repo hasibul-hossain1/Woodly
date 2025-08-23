@@ -1,14 +1,18 @@
-import { notFound } from "next/navigation";
 import Image from "next/image";
-import { products } from "@/app/ProductHighlights"; // reuse your product data
 import PriButton from "@/app/components/PriButton";
 import BackButton from "@/app/components/BackButton";
+import { Product } from "@/app/ProductHighlights";
 
 
-export default function ProductDetails({ params }: {params:{id:string}}) {
-  const product = products.find((p) => p.id === Number(params.id));
+export default async function ProductDetails({ params }: {params:{id:string}}) {
+  const id=params.id
+ const res=await fetch(`${process.env.BASE_URL}/api/products/${id}`)
 
-  if (!product) return notFound();
+  if (!res.ok) {
+    throw new Error("failed to fetch")
+  }
+
+  const product:Product=await res.json()
     
   return (
     <div className="flex justify-center mt-20 px-4">
@@ -17,6 +21,8 @@ export default function ProductDetails({ params }: {params:{id:string}}) {
           <Image
             src={product.image}
             alt={product.name}
+            width={380}
+            height={600}
             className="object-cover w-full h-full"
           />
         </figure>

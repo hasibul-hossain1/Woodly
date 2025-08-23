@@ -3,18 +3,22 @@ import React from "react";
 import ThemeController from "./ThemeController";
 import { RxHamburgerMenu } from "react-icons/rx";
 import Link from "next/link";
+import ActiveLink from "./ActiveLink";
 
 export default function Navbar() {
   const navItems = (
     <>
       <li>
-        <Link href={'/products'}>Products</Link>
+        <ActiveLink href={'/products'}>Products</ActiveLink>
       </li>
       <li>
-        <a>Login</a>
+        <ActiveLink href={'/addproduct'}>Add Product</ActiveLink>
       </li>
       <li>
-        <a>Item 3</a>
+        <ActiveLink href="/signin">Signin</ActiveLink>
+      </li>
+      <li>
+        <ActiveLink href='/signup'>signup</ActiveLink>
       </li>
     </>
   );

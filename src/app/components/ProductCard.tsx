@@ -11,8 +11,10 @@ export default function ProductCard({product}:{product:Product}) {
   <figure>
     <Image
       src={product.image}
+      width={380}
+      height={300}
       alt={product.name} 
-      className='rounded-t-md h-60 object-center object-cover border-slate-200 border-2 hover:scale-105 transition-transform duration-200'/>
+      className='rounded-t-md object-center object-cover border-slate-200 border-2 hover:scale-105 transition-transform duration-200'/>
   </figure>
   <div className="card-body">
     <div className='flex justify-between items-center'>
@@ -21,7 +23,7 @@ export default function ProductCard({product}:{product:Product}) {
     </div>
     <p>{product.description}</p>
     <div className="card-actions justify-end">
-      <Link href={`/products/${product.id}`}><PriButton>View Details</PriButton></Link>
+      <Link href={`/products/${product._id}`}><PriButton>View Details</PriButton></Link>
     </div>
   </div>
 </div>

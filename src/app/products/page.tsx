@@ -1,8 +1,20 @@
-import React from 'react'
-import { products } from '../ProductHighlights'
+import React, { use } from 'react'
 import ProductCard from '../components/ProductCard'
+import { Product } from '../ProductHighlights'
+
+export const fetchProducts=async()=>{
+  const res=await fetch(`${process.env.BASE_URL}/api/products`,{cache:'no-store'})
+    if (!res.ok) {
+      throw new Error("failed to fetch")
+    }
+  
+    return res.json()
+}
 
 export default function AllProducts() {
+  const products:Product[]=use(fetchProducts())
+
+  
   return (
     <section className='mt-20'>
        <h3 className="text-center text-4xl mb-10 font-semibold">All Product</h3> 
@@ -15,9 +27,12 @@ export default function AllProducts() {
                   xl:grid-cols-3
                 "
               >
-                {products.reverse().map((product) => (
-                  <ProductCard key={product.id} product={product} />
-                ))}
+                {products.reverse().map((product) => {
+                 return <ProductCard key={product._id} product={product} />
+
+                }
+                
+                )}
               </div>
     </section>
   )
