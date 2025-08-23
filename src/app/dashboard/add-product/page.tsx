@@ -1,13 +1,16 @@
 "use client";
-import React, { useState } from "react";
-import { Product } from "../ProductHighlights";
+import React, { useRef, useState } from "react";
+import { Product } from "../../ProductHighlights";
 import { useSession } from "next-auth/react";
 import { redirect } from "next/navigation";
 import { toast } from "react-toastify";
-import { fetchProducts } from "../products/page";
+import Loader from "@/app/components/Loader";
+import { useRouter } from "next/navigation";
 
 
 const AddProduct = () => {
+  const [loading,setLoading]=useState(false)
+  const router=useRouter()
     const [product,setProduct]=useState<Product>({
         name:'',
         description:'',
@@ -18,7 +21,8 @@ const AddProduct = () => {
     const {status}=useSession()
     
     if (status==='loading') return <p>Loading...</p>
-    if (status==='unauthenticated') redirect('/')
+    if (status==='unauthenticated') redirect('/login')
+      if (loading) return <Loader/>
     const handleChange=(e:React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>)=>{
         const key=e.target.name
         const value=e.target.value
@@ -27,6 +31,7 @@ const AddProduct = () => {
 
     const handleAddProduct=async (e:React.FormEvent<HTMLFormElement>)=>{
         try {
+          setLoading(true)
             e.preventDefault()
         const res=await fetch('/api/products',{
             method:"POST",
@@ -39,10 +44,13 @@ const AddProduct = () => {
             throw new Error("Failed to add product")
         }
         toast.success("Product added Successfully")
-        fetchProducts()
         return await res.json()
-        } catch (error) {
-            toast.error("failed to add product")
+      } catch (error) {
+        toast.error("failed to add product")
+      }finally{
+        setLoading(false)
+        setProduct({description:'',image:'',longDescription:'',name:'',price:0})
+        router.push('/products')
         }
     }
 

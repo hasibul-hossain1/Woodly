@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { auth, signIn } from "../../../auth";
 import { AuthError } from "next-auth";
 import Link from "next/link";
+import GoogleLogin from "./GoogleLogin";
 
 
 
@@ -13,13 +14,14 @@ export default async function SignIn() {
     <div className="min-h-screen flex items-center justify-center">
       <div className="w-full max-w-md p-8 rounded-2xl shadow-lg">
         <h1 className="text-3xl font-bold text-center mb-6">Sign In</h1>
+       <GoogleLogin/>
         <form
           action={async (formData) => {
             "use server";
             const email = formData.get("email") as string;
             const password = formData.get("password") as string;
             try {
-              await signIn("credentials", { email, password, redirect:false });
+              await signIn("credentials", { email, password, redirect:true });
             } catch (error) {
               if (error instanceof AuthError)
                 throw error;

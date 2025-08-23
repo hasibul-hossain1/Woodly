@@ -7,15 +7,15 @@ import { saltAndHashPassword } from "../lib/verifyUsers";
 import Link from "next/link";
 import { signIn, useSession } from "next-auth/react";
 import { redirect } from "next/navigation";
+import Loader from "../components/Loader";
 
 
 export default function SignUpForm() {
   const [loading, setLoading] = useState(false);
   const formRef=useRef<HTMLFormElement>(null)
   const {data:session,status}=useSession()
-
-  if (status === 'loading') {
-    return <p>Loading</p>
+  if (status === 'loading' || loading) {
+    return <Loader/>
   }
 
   if (status === "authenticated") {
@@ -47,7 +47,7 @@ export default function SignUpForm() {
       if (!res.ok) throw new Error(data.message || "Something went wrong");
 
       toast.success("Account created successfully!");
-      await signIn("credentials",{email,password,redirect:false})
+      await signIn("credentials",{email,password,redirect:true})
       formRef.current?.reset()
     } catch (error: any) {
       toast.error(error.message || "Failed to sign up");
@@ -119,8 +119,8 @@ export default function SignUpForm() {
 
           {/* Submit Button */}
           <div className="form-control mt-4">
-            <button type="submit" className="btn btn-primary w-full" disabled={loading}>
-              {loading ? "Signing up..." : "Sign Up"}
+            <button type="submit" className="btn btn-primary w-full">
+              Sign Up
             </button>
           </div>
         </form>

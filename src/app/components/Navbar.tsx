@@ -4,22 +4,28 @@ import ThemeController from "./ThemeController";
 import { RxHamburgerMenu } from "react-icons/rx";
 import Link from "next/link";
 import ActiveLink from "./ActiveLink";
+import { auth, signOut } from "../../../auth";
+import SignoutButton from "./SignoutButton";
 
-export default function Navbar() {
+export default async function Navbar() {
+  const session=await auth()
   const navItems = (
     <>
       <li>
+        <ActiveLink href={'/'}>Home</ActiveLink>
+      </li>
+      <li>
         <ActiveLink href={'/products'}>Products</ActiveLink>
       </li>
-      <li>
-        <ActiveLink href={'/addproduct'}>Add Product</ActiveLink>
-      </li>
-      <li>
-        <ActiveLink href="/signin">Signin</ActiveLink>
+     {session? <li>
+        <ActiveLink href={'/dashboard/add-product'}>Add Product</ActiveLink>
+      </li>:<> <li>
+        <ActiveLink href="/login">Login</ActiveLink>
       </li>
       <li>
         <ActiveLink href='/signup'>signup</ActiveLink>
-      </li>
+      </li></>}
+     
     </>
   );
 
@@ -43,6 +49,7 @@ export default function Navbar() {
         <ul className="menu text-xl menu-horizontal px-1">{navItems}</ul>
       </div>
       <div className="navbar-end">
+        {!!session && <SignoutButton/>}
         <ThemeController/>
       </div>
     </div>

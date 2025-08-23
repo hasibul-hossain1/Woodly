@@ -12,5 +12,5 @@ export const POST=async (req:NextRequest) => {
     const body=await req.json()
     const db=await dbConnect('products')
     const result= await db.insertOne(body)
-    return NextResponse.json(result)
+    return Response.json(result)
 }
