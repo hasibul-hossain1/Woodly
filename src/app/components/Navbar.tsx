@@ -4,7 +4,7 @@ import ThemeController from "./ThemeController";
 import { RxHamburgerMenu } from "react-icons/rx";
 import Link from "next/link";
 import ActiveLink from "./ActiveLink";
-import { auth, signOut } from "../../../auth";
+import { auth } from "../../../auth";
 import SignoutButton from "./SignoutButton";
 
 export default async function Navbar() {

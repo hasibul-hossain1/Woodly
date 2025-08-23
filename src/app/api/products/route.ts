@@ -1,7 +1,7 @@
 import { dbConnect } from "@/app/lib/db";
 import { NextRequest, NextResponse } from "next/server";
 
-export const GET = async (req: NextRequest) => {
+export const GET = async (_req: NextRequest) => {
   const db = await dbConnect("products");
   const result = await db.find({}).toArray();
   return NextResponse.json(result);

@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: "https",
-        hostname: "i.ibb.co.com", // ✅ fixed
+        hostname: "i.ibb.co", // ✅ fixed
         pathname: "/**",      // ✅ allow all paths
       },
     ],

@@ -3,7 +3,7 @@ import { getUserFromDb } from "./users";
 import { verifyPassword } from "./verifyUsers";
 import { JWT } from "next-auth/jwt";
 import Google from "next-auth/providers/google";
-import { NextAuthConfig } from "next-auth";
+import { NextAuthConfig, Session } from "next-auth";
 
 
 
@@ -56,14 +56,13 @@ import { NextAuthConfig } from "next-auth";
       }
             return token
         },
-        async session({session,token}:{session:any, token:JWT}){
+        async session({session,token}:{session:Session, token:JWT}){
             if (token) {
                 session.user={
                     name:token.name as string,
                     email:token.email as string,
                     image: token.picture as string,
                     id: token.id as string,
-                    emailVerified:null
                 }
             }
             return session
@@ -98,7 +97,6 @@ async function refreshAccessToken(token: JWT): Promise<JWT> {
       refreshToken: refreshedTokens.refresh_token ?? token.refreshToken, // reuse old refreshToken if new one not provided
     }
   } catch (error) {
-    console.error("Error refreshing access token", error)
-    return { ...token, error: "RefreshAccessTokenError" }
+    return { ...token, error: error }
   }
 }

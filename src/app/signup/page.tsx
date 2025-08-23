@@ -13,7 +13,7 @@ import Loader from "../components/Loader";
 export default function SignUpForm() {
   const [loading, setLoading] = useState(false);
   const formRef=useRef<HTMLFormElement>(null)
-  const {data:session,status}=useSession()
+  const {status}=useSession()
   if (status === 'loading' || loading) {
     return <Loader/>
   }
@@ -49,8 +49,9 @@ export default function SignUpForm() {
       toast.success("Account created successfully!");
       await signIn("credentials",{email,password,redirect:true})
       formRef.current?.reset()
-    } catch (error: any) {
-      toast.error(error.message || "Failed to sign up");
+    } catch (error:unknown) {
+      if (error instanceof Error) toast.error(error.message)
+        else toast.error("Failed to create account")
     } finally {
       setLoading(false);
     }

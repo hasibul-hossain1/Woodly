@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState } from "react";
+import React, {useState } from "react";
 import { Product } from "../../ProductHighlights";
 import { useSession } from "next-auth/react";
 import { redirect } from "next/navigation";
@@ -45,9 +45,10 @@ const AddProduct = () => {
         }
         toast.success("Product added Successfully")
         return await res.json()
-      } catch (error) {
-        toast.error("failed to add product")
-      }finally{
+      } catch (error: unknown) {
+  if (error instanceof Error) toast.error(error.message);
+  else toast.error("Something went wrong");
+}finally{
         setLoading(false)
         setProduct({description:'',image:'',longDescription:'',name:'',price:0})
         router.push('/products')

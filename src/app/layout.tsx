@@ -5,7 +5,6 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { Bounce, ToastContainer } from "react-toastify";
 import Provider from "./Provider";
-import { authOptions } from "./lib/authOptions";
 import { auth } from "../../auth";
 
 const funnelSans = Funnel_Sans({

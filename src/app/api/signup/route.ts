@@ -23,10 +23,9 @@ export const POST = async (req: NextRequest) => {
       { message: "User created successfully" },
       { status: 201 }
     );
-  } catch (error: any) {
-    console.error(error);
+  } catch (error: unknown) {
     return NextResponse.json(
-      { message: "Something went wrong", error: error.message },
+      { message: "Something went wrong", error: error},
       { status: 500 }
     );
   }
